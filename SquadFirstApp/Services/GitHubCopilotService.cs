@@ -121,26 +121,60 @@ public class GitHubCopilotService : IGitHubCopilotService, IDisposable
 
     private static string ReadOAuthToken()
     {
+        // Priorité 1 : compte gh CLI (GitHub Copilot CLI)
+        var token = ReadTokenFromGhCli();
+        if (!string.IsNullOrWhiteSpace(token))
+            return token;
+
+        // Priorité 2 : extension VS Code / Copilot (hosts.json)
+        return ReadTokenFromHostsJson();
+    }
+
+    private static string ReadTokenFromGhCli()
+    {
+        try
+        {
+            using var process = new System.Diagnostics.Process();
+            process.StartInfo = new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = "gh",
+                Arguments = "auth token",
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            process.Start();
+            var output = process.StandardOutput.ReadToEnd().Trim();
+            process.WaitForExit(5000);
+            return process.ExitCode == 0 ? output : string.Empty;
+        }
+        catch
+        {
+            return string.Empty;
+        }
+    }
+
+    private static string ReadTokenFromHostsJson()
+    {
         var hostsPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "github-copilot",
             "hosts.json");
 
         if (!File.Exists(hostsPath))
-            throw new InvalidOperationException("GitHub Copilot n'est pas installé ou configuré sur cet appareil.");
+            throw new InvalidOperationException("GitHub Copilot n'est pas configuré sur cet appareil. Connectez-vous via 'gh auth login'.");
 
         var json = File.ReadAllText(hostsPath);
-
         using var doc = JsonDocument.Parse(json);
-        if (!doc.RootElement.TryGetProperty("github.com", out var githubEntry))
-            throw new InvalidOperationException("GitHub Copilot n'est pas installé ou configuré sur cet appareil.");
 
-        if (!githubEntry.TryGetProperty("oauth_token", out var tokenElement))
-            throw new InvalidOperationException("GitHub Copilot n'est pas installé ou configuré sur cet appareil.");
+        if (!doc.RootElement.TryGetProperty("github.com", out var githubEntry) ||
+            !githubEntry.TryGetProperty("oauth_token", out var tokenElement))
+            throw new InvalidOperationException("GitHub Copilot n'est pas configuré sur cet appareil. Connectez-vous via 'gh auth login'.");
 
         var token = tokenElement.GetString();
         if (string.IsNullOrWhiteSpace(token))
-            throw new InvalidOperationException("GitHub Copilot n'est pas installé ou configuré sur cet appareil.");
+            throw new InvalidOperationException("GitHub Copilot n'est pas configuré sur cet appareil. Connectez-vous via 'gh auth login'.");
 
         return token;
     }
