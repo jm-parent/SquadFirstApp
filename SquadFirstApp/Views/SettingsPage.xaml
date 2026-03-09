@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SquadFirstApp.Views.SettingsPage"
+             Title="Paramètres">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,20" Spacing="16">
+
+            <Label
+                Text="À propos de l'application"
+                Style="{StaticResource SubHeadline}"
+                HorizontalOptions="Start"
+                FontSize="20"
+                Margin="4,0,0,4" />
+
+            <Border
+                StrokeShape="RoundRectangle 12"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                StrokeThickness="1"
+                Padding="0"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+                <VerticalStackLayout Spacing="0">
+
+                    <!-- Nom de l'app -->
+                    <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            Text="Nom de l'application"
+                            FontFamily="OpenSansRegular"
+                            FontSize="15"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            x:Name="AppNameLabel"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="15"
+                            VerticalOptions="Center"
+                            Opacity="0.7" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Margin="16,0"
+                             Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+
+                    <!-- Version -->
+                    <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            Text="Version"
+                            FontFamily="OpenSansRegular"
+                            FontSize="15"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            x:Name="VersionLabel"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="15"
+                            VerticalOptions="Center"
+                            Opacity="0.7" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Margin="16,0"
+                             Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+
+                    <!-- Build -->
+                    <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            Text="Build"
+                            FontFamily="OpenSansRegular"
+                            FontSize="15"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            x:Name="BuildLabel"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="15"
+                            VerticalOptions="Center"
+                            Opacity="0.7" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Margin="16,0"
+                             Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+
+                    <!-- Package ID -->
+                    <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            Text="Package ID"
+                            FontFamily="OpenSansRegular"
+                            FontSize="15"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            x:Name="PackageLabel"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="13"
+                            VerticalOptions="Center"
+                            Opacity="0.7"
+                            MaximumWidthRequest="200"
+                            LineBreakMode="MiddleTruncation" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Appareil"
+                Style="{StaticResource SubHeadline}"
+                HorizontalOptions="Start"
+                FontSize="20"
+                Margin="4,8,0,4" />
+
+            <Border
+                StrokeShape="RoundRectangle 12"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                StrokeThickness="1"
+                Padding="0"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+                <VerticalStackLayout Spacing="0">
+
+                    <!-- Plateforme -->
+                    <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            Text="Plateforme"
+                            FontFamily="OpenSansRegular"
+                            FontSize="15"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            x:Name="PlatformLabel"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="15"
+                            VerticalOptions="Center"
+                            Opacity="0.7" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Margin="16,0"
+                             Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+
+                    <!-- Modèle -->
+                    <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            Text="Modèle"
+                            FontFamily="OpenSansRegular"
+                            FontSize="15"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            x:Name="ModelLabel"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="15"
+                            VerticalOptions="Center"
+                            Opacity="0.7" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
