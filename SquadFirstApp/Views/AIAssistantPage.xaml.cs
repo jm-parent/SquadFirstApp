@@ -39,11 +39,12 @@ public partial class AIAssistantPage : ContentPage
             _history.Add(assistantMessage);
             _messages.Add(assistantMessage);
 
-            MessagesCollectionView.ScrollTo(_messages.Count - 1, animate: true);
+            if (_messages.Count > 0)
+                MessagesCollectionView.ScrollTo(_messages.Count - 1, animate: true);
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Erreur", $"Une erreur est survenue : {ex.Message}", "OK");
+            await DisplayAlertAsync("Erreur", $"Une erreur est survenue : {ex.Message}", "OK");
         }
         finally
         {

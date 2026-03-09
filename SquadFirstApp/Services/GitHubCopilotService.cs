@@ -5,7 +5,7 @@ using SquadFirstApp.Models;
 
 namespace SquadFirstApp.Services;
 
-public class GitHubCopilotService : IGitHubCopilotService
+public class GitHubCopilotService : IGitHubCopilotService, IDisposable
 {
     private const string CopilotTokenUrl = "https://api.github.com/copilot_internal/v2/token";
     private const string ChatCompletionsUrl = "https://api.githubcopilot.com/chat/completions";
@@ -184,6 +184,11 @@ public class GitHubCopilotService : IGitHubCopilotService
 
         _logger.LogInformation("Session token acquired, expires at {Expiry:u}", expiry);
         return (token, expiry);
+    }
+
+    public void Dispose()
+    {
+        _tokenLock.Dispose();
     }
 
     // ── API DTOs ────────────────────────────────────────────────────────────
