@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:SquadFirstApp.Models"
+             xmlns:converters="clr-namespace:SquadFirstApp.Converters"
+             x:Class="SquadFirstApp.Views.AIAssistantPage"
+             Title="Assistant IA">
+
+    <ContentPage.Resources>
+        <converters:RoleToAlignmentConverter x:Key="RoleToAlignment" />
+        <converters:RoleToColorConverter x:Key="RoleToColor" />
+        <converters:RoleToTextColorConverter x:Key="RoleToTextColor" />
+        <converters:RoleToSenderNameConverter x:Key="RoleToSenderName" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- En-tête -->
+        <Label Grid.Row="0"
+               Text="Assistant IA"
+               Style="{StaticResource Headline}"
+               Margin="16,16,16,8"
+               SemanticProperties.HeadingLevel="Level1" />
+
+        <!-- Zone des messages -->
+        <Grid Grid.Row="1">
+            <CollectionView x:Name="MessagesCollectionView"
+                            Margin="8,0,8,8"
+                            VerticalOptions="Fill">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="4,4">
+                            <Border BackgroundColor="{Binding Role, Converter={StaticResource RoleToColor}}"
+                                    StrokeShape="RoundRectangle 12"
+                                    Stroke="Transparent"
+                                    StrokeThickness="0"
+                                    Padding="12,8"
+                                    MaximumWidthRequest="290"
+                                    HorizontalOptions="{Binding Role, Converter={StaticResource RoleToAlignment}}">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Role, Converter={StaticResource RoleToSenderName}}"
+                                           FontFamily="OpenSansSemibold"
+                                           FontSize="11"
+                                           TextColor="{Binding Role, Converter={StaticResource RoleToTextColor}}"
+                                           Opacity="0.75" />
+                                    <Label Text="{Binding Content}"
+                                           FontFamily="OpenSansRegular"
+                                           FontSize="14"
+                                           TextColor="{Binding Role, Converter={StaticResource RoleToTextColor}}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Indicateur de chargement -->
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               IsRunning="False"
+                               IsVisible="False"
+                               Color="{StaticResource Primary}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="End"
+                               Margin="0,0,0,12" />
+        </Grid>
+
+        <!-- Zone de saisie -->
+        <Border Grid.Row="2"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                StrokeThickness="1"
+                StrokeShape="Rectangle"
+                Padding="8,6"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="8">
+                <Editor Grid.Column="0"
+                        x:Name="MessageEntry"
+                        Placeholder="Écrivez votre message..."
+                        AutoSize="TextChanges"
+                        MaximumHeightRequest="100"
+                        FontFamily="OpenSansRegular"
+                        FontSize="15"
+                        VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        x:Name="SendButton"
+                        Text="Envoyer"
+                        Clicked="OnSendClicked"
+                        VerticalOptions="End" />
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

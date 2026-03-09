@@ -17,6 +17,7 @@
 | Morpheus | Backend Dev | `.squad/agents/morpheus/charter.md` | ✅ Active |
 | Tank | Tester | `.squad/agents/tank/charter.md` | ✅ Active |
 | Oracle | DevOps | `.squad/agents/oracle/charter.md` | ✅ Active |
+| Seraph | PR Reviewer | `.squad/agents/seraph/charter.md` | ✅ Active |
 | Scribe | Session Logger | `.squad/agents/scribe/charter.md` | 📋 Silent |
 | Ralph | Work Monitor | `.squad/agents/ralph/charter.md` | 🔄 Monitor |
 

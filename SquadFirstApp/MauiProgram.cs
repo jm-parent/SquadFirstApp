@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using SquadFirstApp.Services;
 using SquadFirstApp.Views;
 
 namespace SquadFirstApp
@@ -18,6 +19,9 @@ namespace SquadFirstApp
 
             builder.Services.AddTransient<WelcomePage>();
             builder.Services.AddTransient<SettingsPage>();
+            builder.Services.AddHttpClient();
+            builder.Services.AddSingleton<IGitHubCopilotService, GitHubCopilotService>();
+            builder.Services.AddTransient<AIAssistantPage>();
 
 #if DEBUG
     		builder.Logging.AddDebug();

@@ -16,6 +16,11 @@
             Title="Paramètres"
             ContentTemplate="{DataTemplate views:SettingsPage}"
             Route="SettingsPage" />
+
+        <ShellContent
+            Title="Assistant"
+            ContentTemplate="{DataTemplate views:AIAssistantPage}"
+            Route="AIAssistantPage" />
     </TabBar>
 
 </Shell>

@@ -9,7 +9,7 @@ How to decide who handles what.
 | {domain 1} | {Name} | {example tasks} |
 | {domain 2} | {Name} | {example tasks} |
 | {domain 3} | {Name} | {example tasks} |
-| Code review | {Name} | Review PRs, check quality, suggest improvements |
+| Code review, PR review | Seraph | Review PRs, check architecture conformance, quality gates, security |
 | Testing | {Name} | Write tests, find edge cases, verify fixes |
 | Scope & priorities | {Name} | What to build next, trade-offs, decisions |
 | Async issue work (bugs, tests, small features) | @copilot 🤖 | Well-defined tasks matching capability profile |
@@ -62,4 +62,5 @@ When triaging, the Lead should ask:
 | Services, APIs, data | Morpheus | — |
 | Tests, quality, edge cases | Tank | — |
 | Build, deploy, CI/CD | Oracle | — |
+| PR reviews, quality gates | Seraph | — |
 
