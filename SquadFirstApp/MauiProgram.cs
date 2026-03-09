@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using SquadFirstApp.Services;
+using SquadFirstApp.Views;
 
 namespace SquadFirstApp
 {
@@ -14,6 +16,12 @@ namespace SquadFirstApp
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+            builder.Services.AddTransient<WelcomePage>();
+            builder.Services.AddTransient<SettingsPage>();
+            builder.Services.AddHttpClient();
+            builder.Services.AddSingleton<IGitHubCopilotService, GitHubCopilotService>();
+            builder.Services.AddTransient<AIAssistantPage>();
 
 #if DEBUG
     		builder.Logging.AddDebug();
